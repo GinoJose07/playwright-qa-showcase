@@ -1,0 +1,13 @@
+{
+  "name": "playwright-qa-showcase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node app/server.mjs",
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "~1.65.0"
+  }
+}

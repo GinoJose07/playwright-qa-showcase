@@ -1,0 +1,4 @@
+{
+  "admin": { "username": "demo-admin", "password": "demo-only-admin-pass", "role": "admin" },
+  "learner": { "username": "demo-learner", "password": "demo-only-learner-pass", "role": "learner" }
+}
