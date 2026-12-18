@@ -5,7 +5,7 @@ A filled-in example of the [template](test-plan-template.md), for the practice a
 | | |
 |---|---|
 | Author | |
-| Version / date | 1.0 / 2026-12-18 |
+| Version / date | 1.0 /  |
 | Status | Draft |
 | Related tickets | None (practice project) |
 
