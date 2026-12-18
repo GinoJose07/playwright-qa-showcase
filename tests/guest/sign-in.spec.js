@@ -49,3 +49,25 @@ test('a visitor cannot create a course', async ({ request }) => {
   const response = await request.post('/courses', { form: { title: 'Sneaky course' } });
   expect(response.status()).toBe(403);
 });
+
+test('keyboard focus is visible on every control', async ({ page }) => {
+  // Each Tab must land on the next control and draw an outline around it.
+  const tabTo = async (control) => {
+    await page.keyboard.press('Tab');
+    await expect(control).toBeFocused();
+    await expect(control).not.toHaveCSS('outline-style', 'none');
+  };
+  const signInPage = new SignInPage(page);
+  const courses = new CoursesPage(page);
+
+  await page.goto('/');
+  await tabTo(page.getByLabel('Username'));
+  await tabTo(page.getByLabel('Password'));
+  await tabTo(signInPage.button);
+
+  await signInPage.signIn(users.admin);
+  await expect(courses.heading).toBeVisible();
+  await tabTo(page.getByRole('button', { name: 'Sign out' }));
+  await tabTo(courses.titleInput);
+  await tabTo(page.getByRole('button', { name: 'Add course' }));
+});

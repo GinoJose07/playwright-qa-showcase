@@ -103,3 +103,11 @@ Detailed steps for the cases listed in the [test plan](test-plan-example.md). Re
 |---|---|---|
 | 1 | Using only Tab, typing and Enter, sign in as admin | Focus reaches each field in order and sign in works |
 | 2 | Tab to **Course title**, type a title and press Enter | The course is added |
+
+### TC-13: Keyboard focus is visible
+**Priority:** Medium · **Type:** Accessibility · **Automated:** `tests/guest/sign-in.spec.js` · **Result:** Pass
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | Tab through the sign-in form | Username, password and **Sign in** each show an outline |
+| 2 | Sign in as admin and Tab through the page | **Sign out**, **Course title** and **Add course** each show an outline |

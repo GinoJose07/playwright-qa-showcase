@@ -32,7 +32,8 @@ Show that each role can do its own tasks, that no one can do another role's task
 | Permissions / security | Server refusals, HTML escaping | Automated | Playwright |
 | Input validation | Blank and over-long titles | Automated | Playwright |
 | Accessibility | Keyboard order and operation | Automated | Playwright |
-| Accessibility | Visible focus, screen reader | Manual (not yet run) | Keyboard, screen reader |
+| Accessibility | Visible focus outline | Automated | Playwright |
+| Accessibility | Screen reader | Manual (not yet run) | Screen reader |
 | Cross-browser | Chromium only; Firefox and WebKit not covered | Automated | Playwright |
 
 ## 5. Environments and data
@@ -71,6 +72,7 @@ Results are from a local run on 2026-12-18.
 | TC-10 | Medium | Signed in as admin | Submit a title of only spaces | "Invalid course title" | Pass |
 | TC-11 | Medium | Signed in as admin | Send a title longer than 100 characters | Refused (400) | Pass |
 | TC-12 | Medium | Signed out | Sign in as admin and add a course with the keyboard only | Focus reaches each control in order and the course is added | Pass |
+| TC-13 | Medium | Signed out | Tab through the sign-in form, then the admin page | Every control shows a focus outline | Pass |
 
 ## 8. Defects
 Logged as GitHub issues with steps, expected result, actual result, environment, severity and evidence (the Playwright trace for automated failures).
